@@ -2780,7 +2780,6 @@ input {
 }
 body {
   background: light-dark(#fff, #191919) !important;
-  border: 1px solid var(--bg3);
   border-radius: var(--br2);
 }
 }
@@ -4069,6 +4068,12 @@ img[src="chrome://global/skin/icons/more.svg"] {
   border: none !important;
 &[sidebarcommand="viewGenaiChatSidebar"] {
   min-width: 400px !important;
+& #sidebar {
+  border-radius: var(--br2) !important;
+@media (-moz-platform: windows) {
+  border-radius: 6px !important;
+}
+}
 }
 @media not -moz-pref("gwfox.noborder") {
   margin-block-end: 6px !important;
