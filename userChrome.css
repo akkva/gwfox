@@ -2794,8 +2794,20 @@ input {
 }
 body {
   background: light-dark(#fff, #191919) !important;
-  border: 1px solid var(--bg3);
   border-radius: var(--br2);
+@media -moz-pref("gwfox.noborder") {
+  border-radius: var(--br2) var(--br2) 0 0 !important;
+}
+@media (-moz-platform: windows) or (-moz-gtk-theme-family: breeze) {
+  border-radius: 6px;
+@media -moz-pref("gwfox.noborder") {
+  border-radius: 6px 6px 0 0 !important;
+}
+}
+@media -moz-pref("gwfox.atbc") {
+  border: 1px solid var(--bg3);
+  height: calc(100% - 2px) !important;
+}
 }
 }
 
@@ -4029,6 +4041,15 @@ img[src="chrome://global/skin/icons/more.svg"] {
 }
 :root:has([panel-has-custom-header]) & {
   border-radius: var(--br2) !important;
+@media -moz-pref("gwfox.noborder") {
+  border-radius: var(--br2) var(--br2) 0 0 !important;
+}
+@media (-moz-platform: windows) or (-moz-gtk-theme-family: breeze) {
+  border-radius: 6px !important;
+@media -moz-pref("gwfox.noborder") {
+  border-radius: 6px 6px 0 0 !important;
+}
+}
 }
 }
 
