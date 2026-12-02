@@ -735,8 +735,11 @@ moz-button, #nav-bar .toolbarbutton-1, #TabsToolbar .toolbarbutton-1, #tabs-newt
 }
 
 #identity-box {
-  height: 28px !important;
+  height: 24px !important;
   border-radius: var(--br2) !important;
+@media -moz-pref("gwfox.fsi") {
+  height: 28px !important;
+}
 &:hover {
   background-color: rgba(70, 70, 70, .1) !important;
 }
@@ -947,7 +950,8 @@ moz-button, #nav-bar .toolbarbutton-1, #TabsToolbar .toolbarbutton-1, #tabs-newt
   padding-inline-start: 50px !important;
   background-image: url("chrome://global/skin/icons/search-glass.svg");
   background-repeat: no-repeat;
-  background-position: left 21px bottom 16px;
+  background-size: 14px;
+  background-position: left 21px bottom 17px;
   -moz-context-properties: fill, fill-opacity;
   fill: light-dark(#000, #fff);
   fill-opacity: .65;
@@ -984,13 +988,14 @@ moz-button, #nav-bar .toolbarbutton-1, #TabsToolbar .toolbarbutton-1, #tabs-newt
 .urlbar-input-container {
   background-image: url("chrome://global/skin/icons/search-glass.svg");
   background-repeat: no-repeat;
-  background-position: left 7px bottom 8.5px;
+  background-position: left 7px bottom 9.5px;
+  background-size: 14px;
   -moz-context-properties: fill, fill-opacity;
   fill: light-dark(#000, #fff);
   fill-opacity: .69;
 @media -moz-pref("gwfox.fsi") {
   background-image: var(--search-glass);
-  background-position: left 6.5px bottom 9px;
+  background-position: left 6.5px bottom 10px;
 }
 @media -moz-pref("gwfox.urlbar.ac") and (not -moz-pref("sidebar.verticalTabs")) {
 #urlbar:not(:hover) & {
@@ -1085,6 +1090,23 @@ moz-button, #nav-bar .toolbarbutton-1, #TabsToolbar .toolbarbutton-1, #tabs-newt
   display: none !important;
 }
 }
+}
+}
+@media not -moz-pref("gwfox.fsi") {
+.urlbar-page-action,
+#notification-popup-box,
+#identity-permission-box,
+#trust-icon-container {
+  margin-inline: -1.5px !important;
+}
+#trust-icon-container {
+  margin-inline-start: 2px !important;
+}
+#star-button-box {
+  margin-inline-end: 2px !important;
+}
+.identity-box-button, #notification-popup-box, #identity-permission-box, #trust-icon-container, .urlbar-page-action {
+  scale: .85;
 }
 }
 }
@@ -1307,6 +1329,7 @@ moz-button, #nav-bar .toolbarbutton-1, #TabsToolbar .toolbarbutton-1, #tabs-newt
   fill: light-dark(#525252, #c9c9cb);
   margin-inline-start: -40px;
   margin-block-start: 2px;
+  scale: .85;
 @media -moz-pref("gwfox.fsi") {
   content: var(--search-glass);
   margin-inline-start: -40.5px;
@@ -1332,6 +1355,9 @@ moz-button, #nav-bar .toolbarbutton-1, #TabsToolbar .toolbarbutton-1, #tabs-newt
 
 .urlbar-go-button, #urlbar-revert-button-container {
   border-radius: var(--br2) !important;
+@media not -moz-pref("gwfox.fsi") {
+  scale: .85;
+}
 &:hover { background-color: var(--button-hover-bgcolor) !important; }
 &:hover:active { background-color: var(--button-active-bgcolor) !important; }
 }
@@ -3971,16 +3997,6 @@ menuitem[type="radio"][disabled] .menu-icon {
   opacity: .8 !important;
   -moz-context-properties: fill;
   fill: currentColor;
-}
-
-.searchmode-switcher-icon {
-  fill: light-dark(#525252, #c9c9cb) !important;
-&:not([style*=".svg"]) {
-  content: url("chrome://global/skin/icons/search-glass.svg");
-@media -moz-pref("gwfox.fsi") {
-  content: var(--search-glass);
-}
-}
 }
 
 .toolbarbutton-badge {
