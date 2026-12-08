@@ -1921,6 +1921,7 @@ image[src="chrome://global/skin/icons/tab-notes.svg"] {
 }
 
 .tab-group-editor-panel {
+  --border-radius-circle: 50px !important;
 toolbarseparator:not(.tab-group-edit-mode-only) {
   display: none;
 }
@@ -2912,6 +2913,14 @@ treechildren::-moz-tree-cell-text(selected) {
 
 richlistbox {
   border: none !important;
+}
+
+.picker-item[checked] {
+  outline: 2px solid light-dark(#fff, #333) !important;
+  outline-offset: -8px !important;
+&::after {
+  content: none !important;
+}
 }
 
 #customization-panelWrapper > .panel-arrowcontent,
