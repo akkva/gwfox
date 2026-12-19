@@ -3572,7 +3572,7 @@ menupopup, panel:is([type="arrow"], [type="autocomplete-richlistbox"]), .toolbar
 }
 
 panel[type="arrow"], .toolbar-menupopup {
-  margin-bottom: 0 !important;
+  /* margin-bottom: 0 !important; */
 }
 
 #tab-preview-panel {
