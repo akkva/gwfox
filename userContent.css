@@ -317,7 +317,8 @@ panel-list {
 }
 }
 
-@-moz-document regexp(".*\\.pdf.*") {
+@-moz-document regexp(".*pdf.*") {
+  html:has(#outerContainer #viewer.pdfViewer) {
 #viewerContainer {
   inset: 0 !important;
 .pdfViewer {
@@ -774,6 +775,7 @@ input[type="radio"]:not(.wallpaper-input, [name="theme"], [name="avatar"]) {
   border: none !important;
   &:hover { background-color: light-dark(color-mix(in srgb, var(--bg0) 90%, #fff), color-mix(in srgb, var(--bg0) 80%, #666)) !important; }
   &:hover:active { background-color: light-dark(color-mix(in srgb, var(--bg0) 90%, #000), color-mix(in srgb, var(--bg0) 80%, #000)) !important; }
+}
 }
 }
 }
